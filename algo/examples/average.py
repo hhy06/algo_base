@@ -9,7 +9,7 @@ class AverageAlgorithm(AlgorithmBase):
     
     def __init__(self):
         super().__init__()
-        self.input_schema = {
+        self.input_schema = {     # input schema is defined here
             "type": "object",
             "properties": {
                 "numbers": {
@@ -29,7 +29,7 @@ class AverageAlgorithm(AlgorithmBase):
     
     def validate_input(self, data: Dict, context) -> Dict:
         """验证输入数据"""
-        context.add_comment("开始验证", "检查输入数据格式")
+        context.add_comment("AverageAlgorithm开始验证", "检查输入数据格式")
         
         if not isinstance(data.get('numbers'), list):
             raise ValueError("numbers必须是数组")
@@ -37,12 +37,12 @@ class AverageAlgorithm(AlgorithmBase):
         if len(data['numbers']) == 0:
             raise ValueError("numbers不能为空数组")
         
-        context.add_comment("验证完成", f"接收到 {len(data['numbers'])} 个数字")
+        context.add_comment("AverageAlgorithm验证完成", f"接收到 {len(data['numbers'])} 个数字")
         return data
     
     def process(self, data: Dict, context) -> Dict:
         """预处理数据"""
-        context.add_comment("预处理", "准备计算平均值")
+        context.add_comment("AverageAlgorithm预处理", "准备计算平均值")
         
         numbers = data['numbers']
         precision = data.get('precision', 2)
@@ -55,7 +55,7 @@ class AverageAlgorithm(AlgorithmBase):
     
     def run(self, data: Dict, context) -> Dict:
         """运行算法"""
-        context.add_comment("计算开始", "开始计算平均值")
+        context.add_comment("AverageAlgorithm计算开始", "开始计算平均值")
         
         numbers = data['numbers']
         precision = data['precision']
@@ -72,7 +72,7 @@ class AverageAlgorithm(AlgorithmBase):
             "max": max(numbers)
         }
         
-        context.add_comment("计算完成", f"平均值为 {result['average']}")
+        context.add_comment("AverageAlgorithm计算完成", f"平均值为 {result['average']}")
         
         return result
     
