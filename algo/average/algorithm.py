@@ -1,11 +1,12 @@
-from typing import Any, Dict
+from typing import Dict
 
 from algo.base import AlgorithmBase
-from core.registry import AlgorithmRegistry
 
 
 class AverageAlgorithm(AlgorithmBase):
     """平均值算法"""
+    
+    name = "average"
     
     def __init__(self):
         super().__init__()
@@ -82,7 +83,3 @@ class AverageAlgorithm(AlgorithmBase):
             "result": result['average'],
             "details": result
         }
-
-
-# 注册算法
-AlgorithmRegistry.register(AverageAlgorithm, "average")

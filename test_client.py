@@ -5,7 +5,7 @@
 
 import json
 import requests
-from typing import Dict, Any
+
 
 # 服务配置
 BASE_URL = "http://localhost:5000"

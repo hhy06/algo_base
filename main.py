@@ -3,13 +3,12 @@
 Python算法服务框架 - 主入口文件
 """
 
-import os
 import sys
 
 from config import Config
 from core.service import create_app
 from core.registry import AlgorithmRegistry
-from utils.logger import setup_logger, get_logger
+from utils.logger import setup_logger
 
 # 设置日志
 logger = setup_logger(
@@ -21,10 +20,7 @@ logger = setup_logger(
 
 def register_algorithms():
     """注册所有算法"""
-    # 导入示例算法（会自动注册）
-    from algo.examples import AverageAlgorithm
-    
-    # 列出已注册的算法
+    AlgorithmRegistry.discover_algorithms()
     algorithms = AlgorithmRegistry.list_algorithms()
     logger.info(f"已注册算法: {algorithms}")
 

@@ -1,3 +1,5 @@
+import importlib
+import pkgutil
 from typing import Dict, List, Optional, Type
 
 
@@ -56,3 +58,20 @@ class AlgorithmRegistry:
             del cls._algorithms[name]
             return True
         return False
+    
+    @classmethod
+    def discover_algorithms(cls, package_name: str = "algo") -> None:
+        """自动发现并导入 algo/ 下所有算法子包"""
+        package = importlib.import_module(package_name)
+        for finder, name, ispkg in pkgutil.walk_packages(
+            package.__path__, prefix=package_name + "."
+        ):
+            if not ispkg:
+                continue
+            leaf = name.rsplit(".", 1)[-1]
+            if leaf in ("algo",):
+                continue
+            try:
+                importlib.import_module(name)
+            except Exception as e:
+                print(f"Warning: failed to import algorithm package '{name}': {e}")

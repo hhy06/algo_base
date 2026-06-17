@@ -1,11 +1,18 @@
 from typing import Any, Dict, Optional
 
+from core.registry import AlgorithmRegistry
+
 
 class AlgorithmBase:
     """算法基类，所有算法必须继承此类"""
     
+    name: str = ""
+    
+    def __init_subclass__(cls, **kwargs):
+        super().__init_subclass__(**kwargs)
+        AlgorithmRegistry.register(cls, cls.name)
+    
     def __init__(self):
-        self.name = self.__class__.__name__
         self.input_schema: Optional[Dict] = None
     
     def validate_input(self, data: Dict, context) -> Dict:

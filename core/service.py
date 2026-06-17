@@ -36,7 +36,7 @@ def create_app(config=None):
                     **context.to_dict()
                 }), 400
             
-            context.add_comment("接收请求", f"接收到JSON数据")
+            context.add_comment("接收请求", "接收到JSON数据")
             
             # 2. 获取算法实例
             algorithm_class = AlgorithmRegistry.get(algorithm_name)
