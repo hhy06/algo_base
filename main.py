@@ -22,7 +22,7 @@ logger = setup_logger(
 def register_algorithms():
     """注册所有算法"""
     # 导入示例算法（会自动注册）
-    from algo.examples import AverageAlgorithm, FibonacciAlgorithm
+    from algo.examples import AverageAlgorithm
     
     # 列出已注册的算法
     algorithms = AlgorithmRegistry.list_algorithms()
